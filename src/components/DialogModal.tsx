@@ -1,20 +1,5 @@
 import { type MouseEvent, useEffect, useRef } from "react";
-import styled from "styled-components"; // no tiene nada de estilo porque estamos usando tailwind lol
 
-const Container = styled.dialog`
-  width: 400px;
-  border-radius: 8px;
-  border: 1px solid #888;
-
-  ::backdrop {
-    background: rgba(0, 0, 0, 0.3);
-  }
-`;
-
-const Buttons = styled.div`
-  display: flex;
-  gap: 20px;
-`;
 
 const isClickInsideRectangle = (e: MouseEvent, element: HTMLElement) => {
   const r = element.getBoundingClientRect();
@@ -67,23 +52,6 @@ const DialogModal = ({
   };
 
   return (
-    // <Container
-    //   ref={ref}
-    //   onCancel={onClose}
-    //   // estableciendo el tipo como :any es una practica HORRIBLE, permite cualquier tipo de dato (que estamos intentando evitar con TypeScript)
-    //   onClick={(e:any) =>
-    //     ref.current && !isClickInsideRectangle(e, ref.current) && onClose()
-    //   }
-    // >
-    //   <h3>{title}</h3>
-
-    //   {children}
-
-    //   <Buttons>
-    //     <button onClick={proceedAndClose}>Proceed</button>
-    //     <button onClick={onClose}>Close</button>
-    //   </Buttons>
-    // </Container>
     <dialog
       ref={ref}
       onCancel={onClose}
